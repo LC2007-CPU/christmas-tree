@@ -613,7 +613,9 @@ export function initTrainer() {
   syncCinemaBtn();
   const exp = document.getElementById("experience");
   if (exp) exp.classList.toggle("is-cinema", !!config.previewMode);
-  if (config.showPanel === false || config.previewMode) wrap.classList.add("is-hidden");
+  // 窄屏（手机）默认收起训练面板，别挡住圣诞树；桌面端仍按记忆的设置
+  const narrowScreen = window.matchMedia("(max-width: 900px)").matches;
+  if (config.showPanel === false || config.previewMode || narrowScreen) wrap.classList.add("is-hidden");
   return ui;
 }
 
